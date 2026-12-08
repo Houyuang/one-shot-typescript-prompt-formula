@@ -1,0 +1,15 @@
+Build <APP>: <FEATURE>. Ship it in one shot.
+
+RULES — non-negotiable:
+- TypeScript strict. No `any`, no `as` casts, no `@ts-ignore`. If a type is unclear, model it with a union — never escape it.
+- Handle every failure path: validate inputs, return typed errors, never throw uncaught or swallow errors silently.
+- Tests first for <FEATURE>: one test per behaviour, including the error cases. No test, no code.
+- Pass `npm run build` and `npm run lint` with zero errors and zero warnings before you stop.
+
+VERIFY before you call it shipped:
+1. Run build, lint and tests; paste the full passing output.
+2. Run <APP> end to end once and show the result.
+3. List every file you changed and why.
+If any step fails, fix it and re-run the whole loop. Never report success until all three proofs pass.
+
+Reuse: swap <APP> and <FEATURE> per project; for a spike, drop only the tests line and keep the rest.
